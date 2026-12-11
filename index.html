@@ -1,0 +1,56 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elektron kutubxona</title>
+<style>
+article {
+  background-color: white;
+  padding: 20px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+}
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #eef4ff;
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 0 20px;
+  }
+
+  a {
+    display: inline-block;
+    background-color: #2456a6;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+</style>
+<h1>Elektron kutubxona</h1> <p>
+  <label for="qidiruv">Kitob nomini yozing</label><br>
+  <input id="qidiruv" type="search" placeholder="Masalan, Savob">
+</p>
+<article>
+  <h2>Muhandislik&amp; iqtisodiyot</h2>
+  <p>Muallif: Shaymanov To‘lqin Mahmayusupovich</p>
+  <a href="kitob.pdf">PDFni ochish</a>
+</article>
+
+<article>
+  <h2>Savob</h2>
+  <p>Muallif: Abdulla Oripov</p>
+  <a href="kitob2.pdf">PDFni ochish</a>
+</article>
+<script>
+  const qidiruv = document.getElementById("qidiruv");
+  const kitoblar = document.querySelectorAll("article");
+
+  qidiruv.addEventListener("input", function () {
+    const yozuv = qidiruv.value.trim().toLowerCase();
+
+    for (const kitob of kitoblar) {
+      const nom = kitob.querySelector("h2").textContent.toLowerCase();
+      kitob.hidden = !nom.includes(yozuv);
+    }
+  });
+</script>
